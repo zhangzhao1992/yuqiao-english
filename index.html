@@ -6,10 +6,10 @@
 <section id="cloudBox" style="max-width:1050px;margin:14px auto 0;padding:14px 18px;background:white;border-radius:14px">
 <div class="row spread"><b>语桥 · 云端学习</b><small id="cloudInfo" role="status">登录后可在电脑和手机间同步</small></div>
 <details id="loginPanel"><summary style="cursor:pointer;color:#086c61;padding:8px 0">登录 / 注册</summary>
-<div class="grid"><div><label>Supabase 项目网址<input id="cloudUrl" type="url" placeholder="https://项目编号.supabase.co"></label><label>公开密钥<input id="publicKey" placeholder="sb_publishable_…"></label></div>
+<div style="max-width:480px;margin:12px auto"><h2>工作英语学习</h2>
 <div><label>邮箱<input id="email" type="email" autocomplete="username"></label><label>密码<input id="pass" type="password" autocomplete="current-password"></label>
 <button class="primary" onclick="connectCloud('login')">登录</button> <button onclick="connectCloud('register')">注册</button></div></div>
-<small>两台设备请使用同一项目和账号。请勿填写管理员密钥。</small></details>
+<small>首次使用请注册并查收验证邮件。电脑和手机使用同一邮箱登录。</small></details>
 <div id="logged" hidden><button id="bind" onclick="bindLibrary()">上传本机学习库</button> <button onclick="syncCloud(null,true)">立即同步</button> <button onclick="logout()">退出</button></div>
 </section><div style="max-width:1050px;margin:12px auto;padding:10px 16px;background:white;border-radius:14px" class="row spread"><div><b>工作英语</b><br><small id="feedback" role="status">只整理新增对话，使用本机 Codex 登录</small></div><button class="primary" id="syncButton" onclick="organize()">整理新聊天</button></div><div id="guide"></div><div id="frame"><main id="app"><button onclick="refresh()">刷新资料</button></main></div>
 <script>
@@ -160,8 +160,8 @@ async function syncCloud(add,initial=false){
 }
 async function connectCloud(action){
  try{
- const url=field('cloudUrl').value.trim().replace(/\/$/,'')
- const pub=field('publicKey').value.trim()
+ const url='https://yvvxleujfuhlfbqwoszr.supabase.co'
+ const pub='sb_publishable_0fZvVlK9pdI8sM6Vs667-A_5Iww80PK'
  if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url)||!/^sb_publishable_[\w-]+$/.test(pub))throw Error()
  statusText('正在连接…')
  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm')
@@ -182,7 +182,7 @@ async function connectCloud(action){
  p=0;data=project=[];id=-1
  client.auth.onAuthStateChange((event,s)=>{if(!s||s.user.id!==uid){app.textContent='会话已变化，请刷新重新登录。';uid='';connected=false;data=project=[];field('logged').hidden=true;field('syncButton').disabled=true;statusText('请刷新后重新登录')}})
  await syncCloud(null,true)
- }catch{statusText('无法登录。请检查项目网址、公开密钥、网络及邮箱验证状态。')}
+ }catch{statusText('无法登录，请检查邮箱、密码、网络及邮件验证状态。')}
 }
 async function bindLibrary(){
  if(!uid||!local)return; if(!confirm('将这台电脑的学习卡、进度和后续新增卡上传至 '+account+'？不上传聊天原文，已有云端进度优先。'))return
@@ -196,12 +196,20 @@ async function logout(){
  localStorage.removeItem(configKey)
  location.reload()
 }
+async function probe(){
+ try{
+ const r=await fetch('https://yvvxleujfuhlfbqwoszr.supabase.co/auth/v1/settings',{headers:{apikey:'sb_publishable_0fZvVlK9pdI8sM6Vs667-A_5Iww80PK'}})
+ if(!r.ok)throw Error()
+ await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm')
+ if(!client)statusText('云端已连接 · 登录后同步学习进度')
+ }catch{if(!client)statusText('连接失败，请检查网络并刷新')}
+}
 function boot(){
  if(local||offline)refresh()
  else {field('syncButton').parentElement.hidden=true;field('syncButton').parentElement.style.display='none';app.innerHTML='';field('loginPanel').open=true}
  if(offline){cloudBox.hidden=true;return}
  const config=JSON.parse(localStorage.getItem(configKey)||'null')
- if(config){field('cloudUrl').value=config[0];field('publicKey').value=config[1];connectCloud('restore')}
+ if(config)connectCloud('restore');else if(!local)probe()
  setInterval(()=>{if(uid&&!document.hidden)syncCloud()},120000)
  window.addEventListener('online',()=>syncCloud())
  document.addEventListener('visibilitychange',()=>{if(uid&&!document.hidden)syncCloud()})
