@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eff2f6;color:#192e45;font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #dae2eb;border-radius:13px;padding:10px 15px;background:white;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{box-shadow:0 3px 10px #10294822}button:disabled{opacity:.45}.on,.primary{background:#086c61;color:white;border-color:transparent}aside{background:#152a42;color:white;padding:12px;text-align:center}aside button{background:#ffffff12;border-color:#ffffff33;font-size:14px;padding:7px 12px}aside .on,.lime{background:#cbf39b;color:#173c34}#frame{max-width:1100px;margin:auto;container-type:inline-size}main{padding:28px}.row,header,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.spread{justify-content:space-between}header{margin-bottom:30px}nav button{background:transparent;border:none;font-size:15px;padding:9px 13px}.brand{font-size:21px;font-weight:800}.mark{display:inline-block;background:#087468;color:white;border-radius:12px;padding:2px 10px;margin-right:8px}h1,h2,h3,p{margin:0 0 13px}h1{font-size:30px}small,.muted{color:#576b80;font-size:14px}.card,.hero{padding:26px;border-radius:23px;background:white;margin-bottom:16px;box-shadow:0 3px 14px #23395408;overflow-wrap:anywhere}.hero{background:radial-gradient(circle at 93% 120%,#258b79 0 21%,transparent 21.2%),radial-gradient(circle at 90% 120%,#157966 0 36%,transparent 36.2%),#075b54;color:white;padding:34px}.hero small{color:#bfede1}.ring{border-radius:50%;width:144px;height:144px;display:grid;place-items:center;background:conic-gradient(#cbf39b var(--p),#ffffff36 0)}.ring b{background:#10695f;width:122px;line-height:122px;border-radius:50%;text-align:center;font-size:31px}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:17px}.tag{display:inline-block;color:#05685f;background:#e3f5ef;padding:4px 10px;border-radius:9px;font-size:14px}.big{font-size:clamp(25px,4cqw,40px);line-height:1.25;margin:24px 0;font-weight:700}.line{padding:14px 0;border-bottom:1px solid #edf0f5}.line:last-child{border:none}.bar{background:#e6eef0;border-radius:8px;height:9px;overflow:hidden;margin:7px 0 15px}.bar div{height:100%;background:#129581}input,textarea,select{width:100%;margin:5px 0 14px}#guide{background:#fff1cb;padding:14px;text-align:center;color:#593600}#guide button{font-size:14px;padding:5px 10px;margin:4px}button.item{text-align:left;width:100%;margin-bottom:9px;overflow-wrap:anywhere;padding:15px}footer{text-align:center;padding:20px;font-size:13px;color:#576b80}
 @container(max-width:720px){main{padding:16px}.grid{display:block}header{margin-bottom:15px}nav{order:3;width:100%;justify-content:space-between;gap:0}nav button{padding:8px;font-size:14px}.card,.hero{padding:19px}.ring{width:80px;height:80px}.ring b{width:66px;line-height:66px;font-size:19px}h1{font-size:24px}button{padding:9px 11px;font-size:15px}.hero h1{font-size:21px}}
-@container(max-width:720px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{min-height:44px}}summary{cursor:pointer;margin-bottom:10px}</style>
+@container(max-width:720px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{min-height:44px}}summary{cursor:pointer;margin-bottom:10px}@media(max-width:500px){#actions button{font-size:14px;padding:10px 2px}nav{grid-template-columns:repeat(5,1fr);gap:1px}nav button{padding:7px 1px}}</style>
 <section id="cloudBox" style="max-width:1050px;margin:14px auto 0;padding:14px 18px;background:white;border-radius:14px">
 <div class="row spread"><b>语桥 · 云端学习</b><small id="cloudInfo" role="status">登录后可在电脑和手机间同步</small></div>
 <details id="loginPanel"><summary style="cursor:pointer;color:#086c61;padding:8px 0">登录 / 注册</summary>
@@ -10,8 +10,16 @@
 <div><label>邮箱<input id="email" type="email" autocomplete="username"></label><label>密码<input id="pass" type="password" autocomplete="current-password"></label>
 <button class="primary" onclick="connectCloud('login')">登录</button> <button onclick="connectCloud('register')">注册</button></div></div>
 <small>首次使用请注册并查收验证邮件。电脑和手机使用同一邮箱登录。</small></details>
-<div id="logged" hidden><button id="bind" onclick="bindLibrary()">上传本机学习库</button> <button onclick="syncCloud(null,true)">立即同步</button> <button onclick="logout()">退出</button></div>
-</section><div style="max-width:1050px;margin:12px auto;padding:10px 16px;background:white;border-radius:14px" class="row spread"><div><b>工作英语</b><br><small id="feedback" role="status">只整理新增对话，使用本机 Codex 登录</small></div><button class="primary" id="syncButton" onclick="organize()">整理新聊天</button></div><div id="guide"></div><div id="frame"><main id="app"><button onclick="refresh()">刷新资料</button></main></div>
+<div id="logged" hidden><button id="bind" onclick="bindLibrary()">上传本机学习库</button>  <button onclick="logout()">退出</button></div>
+</section><section id="actions" hidden style="max-width:1050px;margin:12px auto;padding:14px;background:white;border-radius:16px">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><button class="primary" id="syncButton" onclick="field('choices').hidden=!field('choices').hidden">收录新资料</button><button onclick="refreshLibrary()">刷新资料</button><button onclick="openPage(9)">收录记录</button></div>
+<div id="choices" hidden style="padding:12px 0">
+<button onclick="requestCollection()">检查翻译页签</button> <button onclick="openPage(6);field('choices').hidden=true">手动添加</button>
+<p class="muted">自动检查需要电脑本机版在线。若 ChatGPT 无法读取，可粘贴中英对照内容。每行一条，用 ｜ 分隔英文和中文。</p>
+<select id="pairType"><option value="2">语句</option><option value="0">单词</option><option value="1">短语</option><option value="3">句式</option></select>
+<textarea id="pairs" rows="3" placeholder="Please check the order.｜请检查订单。"></textarea><button class="primary" onclick="collectPairs()">去重并收录</button></div>
+<div id="feedback" role="status" style="white-space:pre-line;font-size:14px;color:#345968;margin-top:9px"></div>
+<small id="hint"></small></section><div id="guide"></div><div id="frame"><main id="app">正在读取学习库…</main></div>
 <script>
 const types=['单词','短语','语句','句式'],states=['待学习','待复习','已掌握'],pages=['首页','资料库','学习','复习','进度']
 let data=[],project=[],p=location.hash==='#all'?8:0,id=0,show=false,detail=false,f=-1,g=-1,q='',notice='',key='yuqiao.progress.v2',progress={},extras=[]
@@ -21,20 +29,107 @@ progress=JSON.parse(localStorage.getItem(key))||Object.fromEntries(old.slice(0,1
 extras=old.length?old.slice(102):(JSON.parse(localStorage.getItem('yuqiao.demo.v1'))||[]).slice(8)
 }catch{}
 const local=location.origin==='http://127.0.0.1:18762'
-async function organize(){
- if(!local){location.href='http://127.0.0.1:18762/';return}
- const btn=document.getElementById('syncButton'),out=document.getElementById('feedback')
- btn.disabled=true;btn.textContent='整理中…';out.textContent='正在检查新对话，请稍候'
+
+let checking=false,waiting=false,lastJob='',pollTimer
+function panel(){
+ field('actions').hidden=false
+ field('hint').textContent=local?'收录时检查两个翻译页签。请保持本机服务和此页面运行。':'网页和手机可发起整理。请保持已绑定的电脑本机版在线。手动添加请进入资料库。'
+}
+function say(v){field('feedback').textContent=v}
+async function job(){
+ const user=check(await client.auth.getUser()).user
+ if(!uid||user.id!==uid)throw Error()
+ return user.user_metadata.yuqiao_task
+}
+async function put(v){check(await client.auth.updateUser({data:{yuqiao_task:v}}))}
+async function refreshLibrary(){
+ const n=data.length
+ if(busy){say('正在同步，请稍候');return}
+ await refresh()
+ if(uid&&!info.textContent.includes('已同步')){say('刷新未完成，请检查网络');return}
+ say('资料库共 '+data.length+' 条，本次新增 '+Math.max(0,data.length-n)+' 条。')
+}
+async function collectPairs(){
+ if(!uid||!connected)return say('请先登录并完成云端同步。')
+ if(busy||checking)return say('正在处理，请稍候。')
+ const lines=field('pairs').value.trim().split(/\r?\n/).filter(x=>x.trim())
+ if(!lines.length||lines.length>100)return say('请填写 1 到 100 条中英对照。')
+ const norm=e=>e.trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]+$/,'')
+ const t=Number(field('pairType').value),rows=[]
+ checking=true
+ try{
+ const known=new Set((await pull()).filter(a=>a.t===t).map(a=>norm(a.e)))
+ for(const line of lines){
+ let parts=line.split(/[｜|\t]/).map(a=>a.trim())
+ if(parts.length!==2||!parts.every(Boolean))return say('请检查第 '+(lines.indexOf(line)+1)+' 行，英文和中文之间用 ｜ 分隔。')
+ let [e,z]=parts
+ if(!known.has(norm(e))){known.add(norm(e));rows.push({id:crypto.randomUUID(),t,e,z})}
+ }
+ if(rows.length)await upload(rows)
+ const msg='收录 '+rows.length+' 条，跳过重复 '+(lines.length-rows.length)+' 条'
+ record('批量收录',msg,rows.map(a=>a.id));field('pairs').value='';say(msg);await refresh()
+ }catch{say('未确认收录结果，请刷新后重试。');record('批量收录','未确认保存')}
+ finally{checking=false}
+}
+async function requestCollection(){
+ if(checking||busy){say('正在处理，请稍候');return}
+ if(local&&uid&&!bound)return say('请先上传本机学习库以绑定电脑。');if(!uid){if(local)return runLocal();say('请先登录账号');return}
+ checking=true
+ try{
+ let v=await job()
+ if(!v||v.state==='done'||Date.now()-v.at>1800000){
+ v={id:crypto.randomUUID(),at:Date.now(),state:'waiting'}
+ await put(v)
+ record('发起整理','已提交到电脑端')
+ }
+ waiting=true
+ say('已提交，等待电脑处理。请保持已绑定的电脑本机版在线。')
+ }catch{say('提交失败，请检查网络和登录状态');return}
+ finally{checking=false}
+ await pollJob()
+}
+async function runLocal(v){
+ const btn=field('syncButton')
+ btn.disabled=true
+ say('正在检查翻译页签…')
+ let result
  try{
  const r=await fetch('/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
- const v=await r.json()
- if(!r.ok){record('整理新聊天','整理失败');out.textContent=v.error;return}
- out.textContent=(v.turns?'本次整理 '+v.turns+' 轮，新增 '+v.added+' 张学习卡':'已是最新，无新增聊天')+' · 累计 '+v.processed+' 轮 · 资料库 '+v.total+' 张'
- record('整理新聊天',out.textContent);await refresh()
- }catch{record('整理新聊天','连接失败');out.textContent='未连接到整理服务，请运行启动学习.cmd 后重试。'}
- finally{btn.disabled=false;btn.textContent='整理新聊天'}
+ const response=await r.json()
+ if(!r.ok||!response.results)throw Error()
+ result=response.results.map(a=>a.name+' · '+(a.error||(a.turns?'整理 '+a.turns+' 轮，新增 '+a.added+' 条':'已是最新'))).join('\n')
+ await refresh()
+ if(uid&&!info.textContent.includes('已同步'))result+='\n云端上传尚未确认，请在电脑端刷新资料。'
+ }catch{result='整理服务未完成，请检查电脑本机服务。'}
+ finally{btn.disabled=false}
+ record('整理新聊天',result)
+ say(result)
+ if(v&&uid&&(await job())?.id===v.id)await put({...v,state:'done',result})
 }
-if(!local){document.getElementById('syncButton').textContent='打开本机整理服务';document.getElementById('feedback').textContent='先在电脑运行启动学习.cmd，再打开本机服务整理聊天。'}
+async function pollJob(){
+ if(checking||!uid||busy)return
+ checking=true
+ try{
+ const v=await job()
+ if(!v)return
+ if(v.state==='done'){
+ if(lastJob!==v.id){
+ lastJob=v.id
+ if(waiting&&!local){await refresh();record('整理结果',v.result)}
+ say(stamp(v.at)+' 发起\n'+v.result)
+ }
+ waiting=false
+ }else if(local&&bound&&Date.now()-v.at<1800000&&(v.state==='waiting'||Date.now()-v.start>600000)){
+ const claim={...v,state:'running',start:Date.now(),worker:crypto.randomUUID()}
+ await put(claim)
+ if((await job())?.worker===claim.worker)await runLocal(claim)
+ }else{
+ waiting=true
+ say(Date.now()-v.at>=1800000?'请求超时，请重新收录。':v.state==='running'?'电脑正在整理…':'等待电脑处理，请在电脑启动并登录本机版。')
+ }
+ }catch{if(waiting)say('暂时无法获取整理状态，将自动重试。')}
+ finally{checking=false}
+}
 async function refresh(payload){
  if(uid)return syncCloud(payload?{...payload,id:crypto.randomUUID()}:null,true)
  const prev=data[id]?.id,ids=new Set(data.map(a=>a.id)),draft=document.forms[0]?new FormData(document.forms[0]):null
@@ -73,7 +168,7 @@ function filters(arr,k,v){return '<p class="row">'+['全部',...arr].map((l,i)=>
 function add(form){let a=Object.fromEntries(new FormData(form));if(!a.e.trim()||!a.z.trim())return alert('请填写英文和中文');refresh({...a,t:+a.t});return false}
 function allContent(){
 const rows=data.slice()
-return '<h1>全部学习内容</h1><p>共 '+rows.length+' 条，来源为「工作英语」及本机收录。英文含翻译、改写与提炼。点击分类可跳转。</p><p class="row">'+types.map((l,i)=>B(l+' '+rows.filter(a=>a.t===i).length,"document.getElementById('group"+i+"').scrollIntoView()")).join('')+'</p>'+types.map((l,i)=>'<h2 id="group'+i+'">'+l+'</h2>'+rows.map((a,j)=>a.t!==i?'':'<section class="card"><span class="tag">'+(j===data.length?'演示样例 · 未计入进度':states[a.s])+'</span><h2 style="margin-top:12px">'+esc(a.e)+'</h2><h3>'+esc(a.z)+'</h3><p>'+esc(a.n||'')+'</p>'+(a.d||'').split(';').filter(Boolean).map(r=>{let [k,v]=r.split('|');return '<div class="line"><b>'+esc(k)+'</b>　'+esc(v)+'</div>'}).join('')+(a.x?'<p style="background:#eef6f4;padding:14px;border-radius:12px">'+esc(a.x).replace('｜','<br>')+'</p>':'')+(j<data.length?B('查看学习卡','choose('+j+')','primary'):B('加入待学',"addBudget()"))+' '+B('回到顶部','window.scrollTo(0,0)')+'</section>').join('')).join('')
+return '<h1>全部学习内容</h1><p>共 '+rows.length+' 条，来源为「翻译匈牙利语请求」及本机收录。英文含翻译、改写与提炼。点击分类可跳转。</p><p class="row">'+types.map((l,i)=>B(l+' '+rows.filter(a=>a.t===i).length,"document.getElementById('group"+i+"').scrollIntoView()")).join('')+'</p>'+types.map((l,i)=>'<h2 id="group'+i+'">'+l+'</h2>'+rows.map((a,j)=>a.t!==i?'':'<section class="card"><span class="tag">'+(j===data.length?'演示样例 · 未计入进度':states[a.s])+'</span><h2 style="margin-top:12px">'+esc(a.e)+'</h2><h3>'+esc(a.z)+'</h3><p>'+esc(a.n||'')+'</p>'+(a.d||'').split(';').filter(Boolean).map(r=>{let [k,v]=r.split('|');return '<div class="line"><b>'+esc(k)+'</b>　'+esc(v)+'</div>'}).join('')+(a.x?'<p style="background:#eef6f4;padding:14px;border-radius:12px">'+esc(a.x).replace('｜','<br>')+'</p>':'')+(j<data.length?B('查看学习卡','choose('+j+')','primary'):B('加入待学',"addBudget()"))+' '+B('回到顶部','window.scrollTo(0,0)')+'</section>').join('')).join('')
 }
 
 let batches=[]
@@ -126,7 +221,7 @@ practice,
 null,allContent,logsPage][p]()
 function practice(){if(!a)return '<div class="card"><h2>本轮已结束</h2><p>待学 '+count(0)+' 条，待复习 '+count(1)+' 条。</p>'+go(4,'查看进度')+' '+go(3,'再复习一轮','primary')+'</div>'
 return `<div class="row spread"><h1>${p===5?'内容详情':p===2?'学习新内容':'回忆英文'}</h1>${p===5?B('返回资料库','p=1;render()'):'剩余 '+count(p-2)+' 条'}</div><div class="card"><span class="tag">${types[a.t]} · ${states[a.s]}</span><div class="big">${esc(p===3?a.z:a.e)}</div>${show?'<h2>'+esc(p===3?a.e:a.z)+'</h2>':''}<div class="row">${p!==3||show?B(a.t===3&&a.x?'▷ 朗读例句':'▷ 朗读','speak()'):''}${!show?B(p===3?'揭晓英文':'查看中文','show=true;render()','primary'):B(detail?'收起说明':'拆解与用法','detail=!detail;render()')}</div>${detail?'<hr style="border:1px solid #edf1f5"><p>'+esc(a.n||'可在资料库中搜索相关工作语句。')+'</p>'+(a.d?a.d.split(';').map(r=>{let [x,y]=r.split('|');return '<div class="line"><b class="tag">'+esc(x)+'</b><br>'+esc(y)+'</div>'}).join(''):'')+(a.x?'<h3>换个场景练习</h3>'+esc(a.x).replace('｜','<br>'):''):''}</div>${show?'<div class="row">'+(p===5?B(a.s?'重新学习':'学习这条','seen.clear();p=2;show=detail=false;render()','primary'):B(p===2?'学过了，加入复习':'没记住，保留复习','rate(1)')+B('已掌握 ✓','rate(2)','primary'))+'</div>':''}`}
-app.innerHTML=`<header><div class="brand"><span class="mark">语</span>语桥</div><nav>${pages.map((l,i)=>go(i,l,(p===i||i===1&&[5,6].includes(p))?'on':'')).join('')}${go(9,"收录记录",p===9?"on":"")}</nav>${B('↻ 刷新资料','refresh()','primary')}</header><p class='muted'>${notice} ${B('查看全部','openPage(8)')}</p>${body}<footer>${uid?'云端账号同步':'学习进度仅本机保存'}<br>项目资料仅供个人学习，请勿录入敏感信息。</footer>`
+app.innerHTML=`<header><div class="brand"><span class="mark">语</span>语桥</div><nav>${pages.map((l,i)=>go(i,l,(p===i||i===1&&[5,6].includes(p))?'on':'')).join('')}</nav></header><p class='muted'>${notice} ${B('查看全部','openPage(8)')}</p>${body}<footer>${uid?'云端账号同步':'学习进度仅本机保存'}<br>项目资料仅供个人学习，请勿录入敏感信息。</footer>`
 }
 const cloudBox=document.getElementById('cloudBox'),info=document.getElementById('cloudInfo')
 let retry=false,client,uid='',pending={},busy=false,connected=false,account='',bound=false
@@ -190,7 +285,7 @@ async function syncCloud(add,initial=false){
  if(id<0&&p===5)p=0
  }
  notice='云端 · '+data.length+' 条'
- if(!data.length&&p!==6&&p!==9)app.innerHTML='<section class="card"><h2>云端还没有学习卡</h2><p>在电脑本机登录并上传学习库，或在此新建第一条。</p>'+go(6,'收录沟通','primary')+go(9,'收录记录')+'</section>'
+ if(!data.length&&p!==6&&p!==9)app.innerHTML='<section class="card"><h2>云端还没有学习卡</h2><p>在电脑本机登录并上传学习库，或在此新建第一条。</p>'+go(6,'收录沟通','primary')+'</section>'
  else if(add||((initial||changed)&&p!==6)){const focus=document.activeElement;render();if(focus?.placeholder==='搜索中文或英文')document.querySelector('#app input')?.focus()}
  statusText(account+' · 已同步 '+data.length+' 条 · '+new Date().toLocaleTimeString())
  }catch(err){if(add&&!events().some(v=>v.ids.includes(add.id)))record('手动收录','未确认保存');statusText('同步未完成，请检查网络、登录及数据库配置。待传进度 '+Object.keys(pending).length+' 条。'+(add?'请重新保存。':''))}
@@ -215,11 +310,11 @@ async function connectCloud(action){
  bound=local&&localStorage.getItem(configKey+'.bound')===uid
  pending=JSON.parse(localStorage.getItem(pendingKey())||'{}')
  field('loginPanel').hidden=true;field('logged').hidden=false;field('bind').hidden=!local||bound
- if(local)field('syncButton').disabled=!bound
+ panel()
  app.innerHTML='正在读取个人学习库…'
  p=0;data=project=[];id=-1
- client.auth.onAuthStateChange((event,s)=>{if(!s||s.user.id!==uid){app.textContent='会话已变化，请刷新重新登录。';uid='';connected=false;data=project=[];field('logged').hidden=true;field('syncButton').disabled=true;statusText('请刷新后重新登录')}})
- await syncCloud(null,true)
+ client.auth.onAuthStateChange((event,s)=>{if(!s||s.user.id!==uid){app.textContent='会话已变化，请刷新重新登录。';uid='';connected=false;data=project=[];field('logged').hidden=true;field('actions').hidden=true;field('syncButton').disabled=true;statusText('请刷新后重新登录')}})
+ await syncCloud(null,true);pollJob()
  }catch{statusText('无法登录，请检查邮箱、密码、网络及邮件验证状态。')}
 }
 async function bindLibrary(){
@@ -243,11 +338,12 @@ async function probe(){
  }catch{if(!client)statusText('连接失败，请检查网络并刷新')}
 }
 function boot(){
- if(local||offline)refresh()
- else {field('syncButton').parentElement.hidden=true;field('syncButton').parentElement.style.display='none';app.innerHTML='';field('loginPanel').open=true}
+ if(local||offline){refresh();if(local)panel()}
+ else {app.innerHTML='';field('loginPanel').open=true}
  if(offline){cloudBox.hidden=true;return}
  const config=JSON.parse(localStorage.getItem(configKey)||'null')
  if(config)connectCloud('restore');else if(!local)probe()
+ setInterval(()=>{if(uid&&(waiting||local&&bound))pollJob()},15000)
  setInterval(()=>{if(uid&&!document.hidden)syncCloud()},120000)
  window.addEventListener('online',()=>syncCloud())
  document.addEventListener('visibilitychange',()=>{if(uid&&!document.hidden)syncCloud()})
